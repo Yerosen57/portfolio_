@@ -1,0 +1,2014 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Yerosen Teklu | Front-End Developer</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --teal: #0b6374;
+    --dark: #064b59;
+    --light: #e5f2f3;
+    --white: #ffffff;
+    --text: #17353a;
+    --muted: #71868a;
+    --border: rgba(11,99,116,.13);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text);
+    background: white;
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button, input, textarea {
+    font: inherit;
+}
+
+/* BACKGROUND */
+
+.background-effects {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.cursor-glow {
+    position: absolute;
+    width: 450px;
+    height: 450px;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle,
+        rgba(11,99,116,.15),
+        rgba(11,99,116,.04) 40%,
+        transparent 70%
+    );
+    transform: translate(-50%,-50%);
+    left: 50%;
+    top: 50%;
+}
+
+.grid-overlay {
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(11,99,116,.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(11,99,116,.035) 1px, transparent 1px);
+    background-size: 65px 65px;
+    mask-image: linear-gradient(to bottom, black, transparent 90%);
+}
+
+.orb {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(11,99,116,.15);
+    transition: transform .2s ease;
+}
+
+.orb-one {
+    width: 350px;
+    height: 350px;
+    top: 10%;
+    right: -180px;
+}
+
+.orb-two {
+    width: 250px;
+    height: 250px;
+    bottom: 10%;
+    left: -130px;
+}
+
+/* NAVIGATION */
+
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 100;
+    background: rgba(255,255,255,.9);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--border);
+}
+
+.navbar {
+    max-width: 1250px;
+    height: 82px;
+    margin: auto;
+    padding: 0 35px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo, .footer-logo {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--teal);
+    letter-spacing: -3px;
+}
+
+.logo span, .footer-logo span {
+    color: #7db8bf;
+}
+
+.nav-links {
+    display: flex;
+    gap: 36px;
+}
+
+.nav-links a {
+    font-size: 13px;
+    font-weight: 600;
+    color: #667c80;
+    transition: .3s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--teal);
+}
+
+.nav-button {
+    background: var(--teal);
+    color: white;
+    padding: 13px 21px;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: 700;
+    transition: .3s;
+    border: none;
+    cursor: pointer;
+}
+
+.nav-button:hover {
+    background: var(--dark);
+    transform: translateY(-3px);
+}
+
+.nav-button span {
+    margin-left: 8px;
+}
+
+.menu-toggle {
+    display: none;
+    border: none;
+    background: none;
+    color: var(--teal);
+    font-size: 25px;
+    cursor: pointer;
+}
+
+/* GENERAL */
+
+.section {
+    max-width: 1250px;
+    margin: auto;
+    padding: 120px 35px;
+}
+
+.section-number {
+    color: var(--teal);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.section-heading {
+    margin-bottom: 65px;
+}
+
+.section-heading h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(35px,5vw,55px);
+    letter-spacing: -2px;
+    margin-top: 15px;
+}
+
+.section-heading h2 span {
+    color: var(--teal);
+}
+
+/* HERO */
+
+.hero {
+    min-height: 800px;
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    align-items: center;
+    gap: 50px;
+    position: relative;
+    padding-top: 145px;
+}
+
+.availability {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 15px;
+    background: var(--light);
+    border-radius: 30px;
+    color: var(--teal);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    margin-bottom: 27px;
+}
+
+.status-dot {
+    width: 7px;
+    height: 7px;
+    background: #2eab7a;
+    border-radius: 50%;
+    box-shadow: 0 0 0 4px rgba(46,171,122,.12);
+}
+
+.hero-intro {
+    color: var(--muted);
+    font-size: 15px;
+    margin-bottom: 12px;
+}
+
+.hero h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(52px,6.5vw,82px);
+    line-height: 1.04;
+    letter-spacing: -5px;
+    font-weight: 700;
+}
+
+.outlined-text {
+    color: transparent;
+    -webkit-text-stroke: 1.7px var(--teal);
+}
+
+.teal-dot {
+    color: var(--teal);
+}
+
+.hero-description {
+    color: var(--muted);
+    line-height: 1.9;
+    font-size: 14px;
+    max-width: 480px;
+    margin-top: 27px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+    margin-top: 35px;
+    flex-wrap: wrap;
+}
+
+.primary-button, .secondary-button {
+    padding: 16px 23px;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 4px;
+    transition: .3s;
+    cursor: pointer;
+}
+
+.primary-button {
+    background: var(--teal);
+    color: white;
+    border: none;
+}
+
+.primary-button:hover {
+    background: var(--dark);
+    transform: translateY(-4px);
+}
+
+.primary-button span {
+    margin-left: 12px;
+}
+
+.secondary-button {
+    border: 1px solid var(--border);
+    color: var(--teal);
+    background: white;
+}
+
+.secondary-button:hover {
+    background: var(--light);
+}
+
+.hero-bottom {
+    display: flex;
+    gap: 50px;
+    margin-top: 65px;
+}
+
+.hero-bottom div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.hero-bottom strong {
+    font-family: 'Space Grotesk';
+    font-size: 25px;
+    color: var(--teal);
+}
+
+.hero-bottom span {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+/* PROFILE */
+
+.hero-visual {
+    height: 520px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.profile-frame {
+    width: 340px;
+    height: 420px;
+    padding: 13px;
+    background: white;
+    border: 1px solid var(--border);
+    box-shadow: 0 30px 80px rgba(11,99,116,.12);
+    border-radius: 180px 180px 12px 12px;
+    position: relative;
+    z-index: 2;
+    transform: rotate(2deg);
+    transition: .4s;
+}
+
+.profile-frame:hover {
+    transform: rotate(0deg) translateY(-8px);
+}
+
+.profile-image {
+    width: 100%;
+    height: 100%;
+    border-radius: 170px 170px 5px 5px;
+    background: linear-gradient(145deg,#b9d9dc,#e9f3f3);
+    overflow: hidden;
+}
+
+.profile-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.visual-decoration {
+    position: absolute;
+    border: 1px solid rgba(11,99,116,.2);
+    transform: rotate(45deg);
+}
+
+.decoration-one {
+    width: 380px;
+    height: 380px;
+}
+
+.decoration-two {
+    width: 440px;
+    height: 440px;
+    border-style: dashed;
+}
+
+.profile-label {
+    position: absolute;
+    bottom: 30px;
+    left: -50px;
+    background: white;
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 10px 35px rgba(0,0,0,.08);
+    border-radius: 7px;
+}
+
+.label-icon {
+    width: 38px;
+    height: 38px;
+    background: var(--teal);
+    color: white;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+}
+
+.profile-label strong,
+.profile-label small {
+    display: block;
+}
+
+.profile-label strong {
+    font-size: 12px;
+}
+
+.profile-label small {
+    font-size: 10px;
+    color: var(--muted);
+    margin-top: 4px;
+}
+
+.floating-card {
+    position: absolute;
+    z-index: 3;
+    background: white;
+    box-shadow: 0 15px 40px rgba(11,99,116,.12);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 17px;
+}
+
+.floating-card > span {
+    font-size: 22px;
+    color: var(--teal);
+}
+
+.floating-card strong,
+.floating-card small {
+    display: block;
+}
+
+.floating-card strong {
+    font-size: 12px;
+}
+
+.floating-card small {
+    font-size: 9px;
+    color: var(--muted);
+    margin-top: 3px;
+}
+
+.card-top {
+    top: 60px;
+    right: -5px;
+    animation: float 4s ease-in-out infinite;
+}
+
+.card-bottom {
+    bottom: 70px;
+    right: 0;
+    animation: float 5s ease-in-out infinite;
+}
+
+.circle-text {
+    position: absolute;
+    bottom: 5px;
+    left: 30px;
+    color: var(--teal);
+    font-size: 9px;
+    letter-spacing: 4px;
+    opacity: .6;
+}
+
+.scroll-indicator {
+    position: absolute;
+    bottom: 25px;
+    left: 35px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--muted);
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.scroll-indicator span {
+    width: 30px;
+    height: 1px;
+    background: var(--teal);
+}
+
+/* ABOUT */
+
+.about {
+    border-top: 1px solid var(--border);
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 100px;
+}
+
+.about-big {
+    font-family: 'Space Grotesk';
+    font-size: 34px;
+    font-weight: 600;
+    line-height: 1.35;
+    letter-spacing: -1px;
+}
+
+.about-line {
+    width: 65px;
+    height: 3px;
+    background: var(--teal);
+    margin: 30px 0;
+}
+
+.about-small {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 2;
+}
+
+.text-link {
+    display: inline-block;
+    color: var(--teal);
+    font-size: 13px;
+    font-weight: 700;
+    margin-top: 30px;
+}
+
+.text-link span {
+    margin-left: 10px;
+}
+
+.about-right {
+    display: grid;
+    gap: 15px;
+}
+
+.about-card {
+    padding: 25px;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    transition: .3s;
+    background: rgba(255,255,255,.8);
+}
+
+.about-card:hover {
+    transform: translateX(8px);
+    border-color: var(--teal);
+}
+
+.about-card-icon {
+    color: var(--teal);
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.about-card h3 {
+    margin-top: 15px;
+    font-family: 'Space Grotesk';
+    font-size: 19px;
+}
+
+.about-card p {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 8px;
+    line-height: 1.7;
+}
+
+.featured-card {
+    background: var(--teal);
+    color: white;
+}
+
+.featured-card .about-card-icon,
+.featured-card p {
+    color: rgba(255,255,255,.7);
+}
+
+/* SKILLS */
+
+.skills {
+    background: #f7fbfb;
+    max-width: 100%;
+    padding-left: max(35px,calc((100% - 1180px)/2));
+    padding-right: max(35px,calc((100% - 1180px)/2));
+}
+
+.skills .section-heading p {
+    font-size: 14px;
+    color: var(--muted);
+    margin-top: 12px;
+}
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 18px;
+}
+
+.skill-card {
+    background: white;
+    padding: 30px 23px;
+    border: 1px solid var(--border);
+    transition: .35s;
+    position: relative;
+    overflow: hidden;
+}
+
+.skill-card::after {
+    content: "";
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: var(--light);
+    right: -60px;
+    bottom: -60px;
+    transition: .4s;
+}
+
+.skill-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(11,99,116,.1);
+}
+
+.skill-card:hover::after {
+    transform: scale(2);
+}
+
+.skill-icon {
+    width: 50px;
+    height: 50px;
+    background: var(--light);
+    color: var(--teal);
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    font-size: 19px;
+    border-radius: 10px;
+}
+
+.html-icon { font-size: 25px; }
+.css-icon { font-size: 30px; }
+
+.js-icon {
+    background: #fff5d8;
+    color: #a98200;
+    font-size: 15px;
+}
+
+.bootstrap-icon {
+    background: #eee8ff;
+    color: #7650b7;
+    font-size: 27px;
+}
+
+.skill-card h3 {
+    margin-top: 27px;
+    font-family: 'Space Grotesk';
+    font-size: 19px;
+}
+
+.skill-card p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
+    margin-top: 10px;
+    min-height: 65px;
+}
+
+.skill-category {
+    display: block;
+    color: var(--teal);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    margin-top: 25px;
+}
+
+/* PROJECTS */
+
+.project-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 30px;
+}
+
+.project-heading p {
+    max-width: 300px;
+    font-size: 13px;
+    line-height: 1.8;
+    color: var(--muted);
+}
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 55px 30px;
+}
+
+.project-card {
+    min-width: 0;
+}
+
+.project-image {
+    height: 290px;
+    position: relative;
+    overflow: hidden;
+    background: var(--light);
+    border-radius: 5px;
+}
+
+.project-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .6s;
+}
+
+.project-card:hover .project-image img {
+    transform: scale(1.07);
+}
+
+.project-index {
+    position: absolute;
+    top: 17px;
+    left: 17px;
+    padding: 8px 12px;
+    background: white;
+    color: var(--teal);
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.project-open {
+    position: absolute;
+    bottom: 18px;
+    right: 18px;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: var(--teal);
+    color: white;
+    display: grid;
+    place-items: center;
+    font-size: 20px;
+    transition: .3s;
+}
+
+.project-open:hover {
+    background: white;
+    color: var(--teal);
+    transform: rotate(45deg);
+}
+
+.project-info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 22px;
+}
+
+.project-type {
+    color: var(--teal);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.project-info h3 {
+    font-family: 'Space Grotesk';
+    font-size: 23px;
+    margin-top: 8px;
+}
+
+.project-arrow {
+    color: var(--teal);
+    font-size: 24px;
+}
+
+.project-card > p {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 12px;
+    line-height: 1.8;
+}
+
+.project-tags {
+    display: flex;
+    gap: 8px;
+    margin-top: 17px;
+}
+
+.project-tags span {
+    padding: 7px 11px;
+    background: var(--light);
+    color: var(--teal);
+    font-size: 9px;
+    font-weight: 700;
+    border-radius: 3px;
+}
+
+/* CONTACT */
+
+.contact {
+    max-width: 100%;
+    padding: 110px 35px;
+    background: var(--teal);
+    color: white;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.contact-container {
+    max-width: 900px;
+    margin: auto;
+    position: relative;
+    z-index: 2;
+}
+
+.contact .section-number {
+    color: #a5d5da;
+}
+
+.contact h2 {
+    font-family: 'Space Grotesk';
+    font-size: clamp(45px,7vw,75px);
+    line-height: 1.12;
+    letter-spacing: -4px;
+    margin-top: 30px;
+}
+
+.contact h2 span {
+    color: #a5d5da;
+}
+
+.contact p {
+    color: rgba(255,255,255,.7);
+    font-size: 14px;
+    margin-top: 25px;
+}
+
+.contact-button {
+    display: inline-block;
+    margin-top: 35px;
+    padding: 17px 28px;
+    background: white;
+    color: var(--teal);
+    font-size: 12px;
+    font-weight: 800;
+    border-radius: 4px;
+    transition: .3s;
+    border: none;
+    cursor: pointer;
+}
+
+.contact-button:hover {
+    background: #d9eff0;
+    transform: translateY(-5px);
+}
+
+.contact-button span {
+    margin-left: 15px;
+}
+
+.contact-decoration {
+    position: absolute;
+    right: -10px;
+    bottom: -100px;
+    font-family: 'Space Grotesk';
+    font-size: 220px;
+    font-weight: 800;
+    color: rgba(255,255,255,.06);
+    pointer-events: none;
+}
+
+/* CONTACT FORM MODAL */
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    background: rgba(3,35,41,.65);
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    opacity: 0;
+    visibility: hidden;
+    transition: .3s;
+}
+
+.modal-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.contact-modal {
+    background: white;
+    width: 100%;
+    max-width: 510px;
+    padding: 38px;
+    border-radius: 12px;
+    position: relative;
+    transform: translateY(25px) scale(.97);
+    transition: .3s;
+    box-shadow: 0 25px 80px rgba(0,0,0,.2);
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.modal-overlay.active .contact-modal {
+    transform: translateY(0) scale(1);
+}
+
+.modal-close {
+    position: absolute;
+    top: 18px;
+    right: 20px;
+    border: none;
+    background: var(--light);
+    color: var(--teal);
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.modal-label {
+    color: var(--teal);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.contact-modal h2 {
+    font-family: 'Space Grotesk';
+    font-size: 32px;
+    margin-top: 13px;
+    letter-spacing: -1px;
+}
+
+.contact-modal .modal-description {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+    margin: 10px 0 25px;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 9px;
+    color: var(--text);
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    border: 1px solid #dce7e8;
+    background: #fbfdfd;
+    border-radius: 5px;
+    padding: 14px;
+    font-size: 13px;
+    outline: none;
+    color: var(--text);
+    transition: .3s;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: var(--teal);
+    box-shadow: 0 0 0 3px rgba(11,99,116,.08);
+}
+
+.form-group textarea {
+    min-height: 125px;
+    resize: vertical;
+}
+
+.send-button {
+    width: 100%;
+    padding: 16px;
+    border: none;
+    border-radius: 5px;
+    background: var(--teal);
+    color: white;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.send-button:hover {
+    background: var(--dark);
+}
+
+.send-button:disabled {
+    opacity: .6;
+    cursor: wait;
+}
+
+/* SUCCESS MESSAGE */
+
+.success-message {
+    display: none;
+    text-align: center;
+    padding: 35px 5px 15px;
+}
+
+.success-icon {
+    width: 75px;
+    height: 75px;
+    background: var(--light);
+    color: var(--teal);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 35px;
+    margin: 0 auto 22px;
+}
+
+.success-message h2 {
+    font-size: 29px;
+}
+
+.success-message p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+    margin-top: 12px;
+}
+
+.done-button {
+    margin-top: 25px;
+    background: var(--teal);
+    color: white;
+    border: none;
+    padding: 13px 35px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 700;
+}
+
+/* FOOTER */
+
+footer {
+    min-height: 100px;
+    padding: 25px max(35px,calc((100% - 1180px)/2));
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+footer p {
+    font-size: 11px;
+    color: var(--muted);
+    text-align: center;
+}
+
+.back-top {
+    color: var(--teal);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+/* ANIMATIONS */
+
+@keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: opacity .7s ease, transform .7s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px) {
+    .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding-top: 150px;
+    }
+
+    .hero-description {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-buttons,
+    .hero-bottom {
+        justify-content: center;
+    }
+
+    .hero-visual {
+        margin-top: 25px;
+    }
+
+    .scroll-indicator {
+        display: none;
+    }
+
+    .about-grid {
+        gap: 40px;
+    }
+
+    .skills-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+}
+
+@media(max-width:650px) {
+    .navbar {
+        padding: 0 22px;
+        height: 70px;
+    }
+
+    .nav-button {
+        display: none;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-links {
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background: white;
+        flex-direction: column;
+        gap: 0;
+        padding: 10px 25px;
+        border-bottom: 1px solid var(--border);
+        display: none;
+    }
+
+    .nav-links.show {
+        display: flex;
+    }
+
+    .nav-links a {
+        padding: 15px 0;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .section {
+        padding: 85px 22px;
+    }
+
+    .hero {
+        padding-top: 120px;
+        min-height: auto;
+    }
+
+    .hero h1 {
+        font-size: 52px;
+        letter-spacing: -3px;
+    }
+
+    .hero-bottom {
+        gap: 25px;
+    }
+
+    .hero-visual {
+        height: 440px;
+        transform: scale(.85);
+        margin: -10px -30px;
+    }
+
+    .profile-frame {
+        width: 290px;
+        height: 365px;
+    }
+
+    .decoration-one {
+        width: 320px;
+        height: 320px;
+    }
+
+    .decoration-two {
+        width: 360px;
+        height: 360px;
+    }
+
+    .about-grid {
+        grid-template-columns: 1fr;
+        gap: 45px;
+    }
+
+    .about-big {
+        font-size: 29px;
+    }
+
+    .skills-grid {
+        gap: 12px;
+    }
+
+    .skill-card {
+        padding: 22px 15px;
+    }
+
+    .project-heading {
+        display: block;
+    }
+
+    .project-heading p {
+        margin-top: 18px;
+    }
+
+    .projects-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .project-image {
+        height: 240px;
+    }
+
+    .contact {
+        padding: 85px 22px;
+    }
+
+    .contact h2 {
+        font-size: 48px;
+        letter-spacing: -2px;
+    }
+
+    .contact-modal {
+        padding: 28px 22px;
+    }
+
+    footer {
+        flex-direction: column;
+        padding: 35px 20px;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    *,*::before,*::after {
+        scroll-behavior: auto !important;
+        animation: none !important;
+        transition: none !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- BACKGROUND -->
+<div class="background-effects">
+    <div class="cursor-glow"></div>
+    <div class="grid-overlay"></div>
+    <div class="orb orb-one"></div>
+    <div class="orb orb-two"></div>
+</div>
+
+<!-- NAVIGATION -->
+<header>
+<nav class="navbar">
+
+    <a href="#home" class="logo">Y<span>.</span>T</a>
+
+    <div class="nav-links" id="navLinks">
+        <a href="#home" class="active">Home</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+    </div>
+
+    <button class="nav-button open-contact">
+        Let's Talk <span>↗</span>
+    </button>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+
+</nav>
+</header>
+
+<main>
+
+<!-- HERO -->
+<section class="hero section" id="home">
+
+    <div class="hero-content">
+
+        <div class="availability">
+            <span class="status-dot"></span>
+            FRONT-END DEVELOPER
+        </div>
+
+        <p class="hero-intro">Hello, I'm Yerosen Teklu</p>
+
+        <h1>
+            Turning ideas<br>
+            into <span class="outlined-text">digital</span><br>
+            experiences<span class="teal-dot">.</span>
+        </h1>
+
+        <p class="hero-description">
+            I build modern, responsive and engaging websites
+            that bring ideas to life through clean design
+            and thoughtful development.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="#projects" class="primary-button">
+                Explore My Work <span>↗</span>
+            </a>
+
+            <a href="#about" class="secondary-button">
+                More About Me
+            </a>
+        </div>
+
+        <div class="hero-bottom">
+            <div>
+                <strong>04+</strong>
+                <span>Projects</span>
+            </div>
+
+            <div>
+                <strong>04</strong>
+                <span>Core Skills</span>
+            </div>
+
+            <div>
+                <strong>100%</strong>
+                <span>Passion</span>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="hero-visual">
+
+        <div class="visual-decoration decoration-one"></div>
+        <div class="visual-decoration decoration-two"></div>
+
+        <div class="profile-frame">
+            <div class="profile-image">
+                <img src="images/y.jpg" alt="Yerosen Teklu">
+            </div>
+
+            <div class="profile-label">
+                <span class="label-icon">✳</span>
+                <div>
+                    <strong>Yerosen Teklu</strong>
+                    <small>Creative Developer</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="floating-card card-top">
+            <span>✦</span>
+            <div>
+                <strong>Creative</strong>
+                <small>Thinking</small>
+            </div>
+        </div>
+
+        <div class="floating-card card-bottom">
+            <span>⌘</span>
+            <div>
+                <strong>Clean Code</strong>
+                <small>Modern Development</small>
+            </div>
+        </div>
+
+        <div class="circle-text">DESIGN • DEVELOP • CREATE •</div>
+
+    </div>
+
+    <div class="scroll-indicator">
+        <span></span> SCROLL TO EXPLORE
+    </div>
+
+</section>
+
+<!-- ABOUT -->
+<section class="about section" id="about">
+
+    <div class="section-heading">
+        <span class="section-number">01 / ABOUT</span>
+        <h2>A little about <span>me.</span></h2>
+    </div>
+
+    <div class="about-grid">
+
+        <div class="about-left">
+
+            <p class="about-big">
+                I believe great websites are more than just
+                code — they're experiences.
+            </p>
+
+            <div class="about-line"></div>
+
+            <p class="about-small">
+                I'm Yerosen Teklu, a front-end developer passionate
+                about building attractive, functional and user-friendly
+                digital experiences.
+
+                <br><br>
+
+                I enjoy transforming ideas into interactive interfaces,
+                experimenting with design and continuously improving
+                my development skills.
+            </p>
+
+            <a href="#contact" class="text-link">
+                Let's create something <span>↗</span>
+            </a>
+
+        </div>
+
+        <div class="about-right">
+
+            <div class="about-card">
+                <span class="about-card-icon">01</span>
+                <h3>Creative Design</h3>
+                <p>Creating visually appealing and meaningful interfaces.</p>
+            </div>
+
+            <div class="about-card featured-card">
+                <span class="about-card-icon">02</span>
+                <h3>Development</h3>
+                <p>Turning designs into responsive and functional websites.</p>
+            </div>
+
+            <div class="about-card">
+                <span class="about-card-icon">03</span>
+                <h3>Continuous Learning</h3>
+                <p>Exploring new technologies and improving every day.</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- SKILLS -->
+<section class="skills section" id="skills">
+
+    <div class="section-heading">
+        <span class="section-number">02 / SKILLS</span>
+        <h2>My creative <span>toolkit.</span></h2>
+        <p>The technologies I use to bring ideas to life.</p>
+    </div>
+
+    <div class="skills-grid">
+
+        <div class="skill-card">
+            <div class="skill-icon html-icon">5</div>
+            <h3>HTML5</h3>
+            <p>Semantic structure and accessible web content.</p>
+            <span class="skill-category">STRUCTURE</span>
+        </div>
+
+        <div class="skill-card">
+            <div class="skill-icon css-icon">✳</div>
+            <h3>CSS3</h3>
+            <p>Modern layouts, animations and responsive styling.</p>
+            <span class="skill-category">STYLING</span>
+        </div>
+
+        <div class="skill-card">
+            <div class="skill-icon js-icon">JS</div>
+            <h3>JavaScript</h3>
+            <p>Interactive elements and dynamic web experiences.</p>
+            <span class="skill-category">INTERACTIVITY</span>
+        </div>
+
+        <div class="skill-card">
+            <div class="skill-icon bootstrap-icon">B</div>
+            <h3>Bootstrap</h3>
+            <p>Responsive components and efficient development.</p>
+            <span class="skill-category">FRAMEWORK</span>
+        </div>
+
+    </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="projects section" id="projects">
+
+    <div class="section-heading project-heading">
+        <div>
+            <span class="section-number">03 / SELECTED WORK</span>
+            <h2>Things I've <span>created.</span></h2>
+        </div>
+
+        <p>A collection of projects showcasing my creativity and development skills.</p>
+    </div>
+
+    <div class="projects-grid">
+
+        <article class="project-card">
+
+            <div class="project-image">
+                <img src="images/yt6.jpg" alt="Travel landing page">
+                <span class="project-index">01</span>
+                <a href="#" class="project-open" aria-label="Open travel project">↗</a>
+            </div>
+
+            <div class="project-info">
+                <div>
+                    <span class="project-type">TRAVEL / LANDING PAGE</span>
+                    <h3>Explore the World</h3>
+                </div>
+                <span class="project-arrow">↗</span>
+            </div>
+
+            <p>A visually engaging travel landing page designed to inspire exploration.</p>
+
+            <div class="project-tags">
+                <span>HTML</span>
+                <span>CSS</span>
+                <span>JavaScript</span>
+            </div>
+
+        </article>
+
+        <article class="project-card">
+
+            <div class="project-image">
+                <img src="images/yt3.jpg" alt="Food service website">
+                <span class="project-index">02</span>
+                <a href="#" class="project-open" aria-label="Open food project">↗</a>
+            </div>
+
+            <div class="project-info">
+                <div>
+                    <span class="project-type">FOOD / SERVICE</span>
+                    <h3>Food Service Platform</h3>
+                </div>
+                <span class="project-arrow">↗</span>
+            </div>
+
+            <p>A modern food service interface designed for convenient browsing and ordering.</p>
+
+            <div class="project-tags">
+                <span>HTML</span>
+                <span>CSS</span>
+                <span>Bootstrap</span>
+            </div>
+
+        </article>
+
+        <article class="project-card">
+
+            <div class="project-image">
+                <img src="images/yt5.jpg" alt="Rental service platform">
+                <span class="project-index">03</span>
+                <a href="#" class="project-open" aria-label="Open rental project">↗</a>
+            </div>
+
+            <div class="project-info">
+                <div>
+                    <span class="project-type">RENTAL / PLATFORM</span>
+                    <h3>E-Rental</h3>
+                </div>
+                <span class="project-arrow">↗</span>
+            </div>
+
+            <p>A rental service platform concept that connects users with rental opportunities.</p>
+
+            <div class="project-tags">
+                <span>HTML</span>
+                <span>CSS</span>
+                <span>JavaScript</span>
+            </div>
+
+        </article>
+
+        <article class="project-card">
+
+            <div class="project-image">
+                <img src="images/yt7.jpg" alt="Hospital booking platform">
+                <span class="project-index">04</span>
+                <a href="#" class="project-open" aria-label="Open hospital project">↗</a>
+            </div>
+
+            <div class="project-info">
+                <div>
+                    <span class="project-type">HEALTHCARE / BOOKING</span>
+                    <h3>Hospital Booking</h3>
+                </div>
+                <span class="project-arrow">↗</span>
+            </div>
+
+            <p>A hospital booking interface designed to simplify appointment access.</p>
+
+            <div class="project-tags">
+                <span>HTML</span>
+                <span>CSS</span>
+                <span>JavaScript</span>
+            </div>
+
+        </article>
+
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact section" id="contact">
+
+    <div class="contact-container">
+
+        <span class="section-number">04 / GET IN TOUCH</span>
+
+        <h2>Have an idea?<br>
+            Let's make it <span>happen.</span>
+        </h2>
+
+        <p>
+            Have a project in mind or just want to connect?
+            I'd love to hear from you.
+        </p>
+
+        <button class="contact-button open-contact">
+            Get In Touch <span>↗</span>
+        </button>
+
+        <div class="contact-decoration">Y.T</div>
+
+    </div>
+</section>
+
+</main>
+
+<!-- CONTACT FORM MODAL -->
+<div class="modal-overlay" id="contactModal">
+
+    <div class="contact-modal">
+
+        <button class="modal-close" id="closeModal" aria-label="Close form">×</button>
+
+        <!-- FORM -->
+        <div id="formContent">
+
+            <span class="modal-label">LET'S CONNECT</span>
+
+            <h2>Send me a message.</h2>
+
+            <p class="modal-description">
+                Have a question or an interesting project?
+                Fill in the form below.
+            </p>
+
+            <form id="contactForm">
+
+                <div class="form-group">
+                    <label for="name">Your Name</label>
+                    <input
+                        type="text"
+                        id="name"
+                        placeholder="Enter your name"
+                        required
+                        maxlength="80"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="Enter your email"
+                        required
+                        maxlength="150"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Your Message</label>
+                    <textarea
+                        id="message"
+                        placeholder="Write your message here..."
+                        required
+                        maxlength="2000"
+                    ></textarea>
+                </div>
+
+                <button type="submit" class="send-button" id="sendButton">
+                    Send Message ↗
+                </button>
+
+            </form>
+        </div>
+
+        <!-- SUCCESS -->
+        <div class="success-message" id="successMessage">
+
+            <div class="success-icon">✓</div>
+
+            <span class="modal-label">SUCCESS</span>
+
+            <h2>Message sent!</h2>
+
+            <p>
+                Thank you for reaching out.
+                Your demo message has been submitted successfully.
+            </p>
+
+            <button class="done-button" id="doneButton">
+                Done
+            </button>
+
+        </div>
+
+    </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+
+    <a href="#home" class="footer-logo">Y<span>.</span>T</a>
+
+    <p>Designed & developed by Yerosen Teklu © 2026</p>
+
+    <a href="#home" class="back-top">BACK TO TOP ↑</a>
+
+</footer>
+
+
+<script>
+
+// CURSOR INTERACTION
+
+const glow = document.querySelector(".cursor-glow");
+const orbOne = document.querySelector(".orb-one");
+const orbTwo = document.querySelector(".orb-two");
+
+let mouseX = window.innerWidth / 2;
+let mouseY = window.innerHeight / 2;
+
+let currentX = mouseX;
+let currentY = mouseY;
+
+document.addEventListener("mousemove", (e) => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+});
+
+function animateBackground() {
+
+    currentX += (mouseX - currentX) * 0.08;
+    currentY += (mouseY - currentY) * 0.08;
+
+    glow.style.left = `${currentX}px`;
+    glow.style.top = `${currentY}px`;
+
+    orbOne.style.transform =
+        `translate(${(currentX - window.innerWidth / 2) * 0.025}px,
+        ${(currentY - window.innerHeight / 2) * 0.025}px)`;
+
+    orbTwo.style.transform =
+        `translate(${(currentX - window.innerWidth / 2) * -0.02}px,
+        ${(currentY - window.innerHeight / 2) * -0.02}px)`;
+
+    requestAnimationFrame(animateBackground);
+}
+
+if (window.matchMedia("(pointer: fine)").matches) {
+    animateBackground();
+}
+
+
+// MOBILE NAVIGATION
+
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.getElementById("navLinks");
+
+menuToggle.addEventListener("click", () => {
+
+    navLinks.classList.toggle("show");
+
+    menuToggle.textContent =
+        navLinks.classList.contains("show") ? "✕" : "☰";
+
+});
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+
+    link.addEventListener("click", () => {
+
+        navLinks.classList.remove("show");
+        menuToggle.textContent = "☰";
+
+    });
+
+});
+
+
+// ACTIVE NAVIGATION
+
+const sections = document.querySelectorAll("main section");
+const navItems = document.querySelectorAll(".nav-links a");
+
+window.addEventListener("scroll", () => {
+
+    let current = "";
+
+    sections.forEach(section => {
+
+        const sectionTop = section.offsetTop - 150;
+
+        if (window.scrollY >= sectionTop) {
+            current = section.getAttribute("id");
+        }
+
+    });
+
+    navItems.forEach(link => {
+
+        link.classList.remove("active");
+
+        if (link.getAttribute("href") === `#${current}`) {
+            link.classList.add("active");
+        }
+
+    });
+
+});
+
+
+// SCROLL REVEAL
+
+const revealElements = document.querySelectorAll(
+    ".about-card, .skill-card, .project-card, .section-heading"
+);
+
+const observer = new IntersectionObserver((entries) => {
+
+    entries.forEach(entry => {
+
+        if (entry.isIntersecting) {
+
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+
+        }
+
+    });
+
+}, {
+    threshold: 0.12
+});
+
+revealElements.forEach(element => {
+
+    element.classList.add("reveal");
+    observer.observe(element);
+
+});
+
+
+// CONTACT FORM
+
+const modal = document.getElementById("contactModal");
+const closeModal = document.getElementById("closeModal");
+const form = document.getElementById("contactForm");
+const formContent = document.getElementById("formContent");
+const successMessage = document.getElementById("successMessage");
+const doneButton = document.getElementById("doneButton");
+const sendButton = document.getElementById("sendButton");
+
+
+// Open contact form from both buttons
+
+document.querySelectorAll(".open-contact").forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        modal.classList.add("active");
+        document.body.style.overflow = "hidden";
+
+    });
+
+});
+
+
+// Close modal
+
+function closeContactModal() {
+
+    modal.classList.remove("active");
+    document.body.style.overflow = "";
+
+}
+
+
+// Close button
+
+closeModal.addEventListener("click", closeContactModal);
+
+
+// Click outside modal to close
+
+modal.addEventListener("click", (e) => {
+
+    if (e.target === modal) {
+        closeContactModal();
+    }
+
+});
+
+
+// Escape key closes modal
+
+document.addEventListener("keydown", (e) => {
+
+    if (e.key === "Escape" && modal.classList.contains("active")) {
+        closeContactModal();
+    }
+
+});
+
+
+// Submit fake message
+
+form.addEventListener("submit", (e) => {
+
+    e.preventDefault();
+
+    if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+    }
+
+    sendButton.disabled = true;
+    sendButton.textContent = "Sending...";
+
+    // Simulate a short sending delay
+    setTimeout(() => {
+
+        formContent.style.display = "none";
+        successMessage.style.display = "block";
+
+        sendButton.disabled = false;
+        sendButton.textContent = "Send Message ↗";
+
+    }, 1000);
+
+});
+
+
+// Done button
+
+doneButton.addEventListener("click", () => {
+
+    closeContactModal();
+
+    form.reset();
+
+    formContent.style.display = "block";
+    successMessage.style.display = "none";
+
+});
+
+</script>
+
+</body>
+</html>
